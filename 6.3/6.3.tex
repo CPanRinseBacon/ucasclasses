@@ -1,0 +1,216 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{newtxtext, newtxmath}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{graphicx}
+
+\title{Chapter 6 - Question 3}
+\author{Zhiyuan Chen - 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+   	\section{Question}
+   	\begin{figure}[H]
+   		\centerline{\includegraphics[width=\textwidth]{question.png}}
+   		\label{fig:question}
+   	\end{figure}
+   	\section{Solution}
+   	Consider the scalar conservation law:
+   	\begin{equation}
+   		\frac{\partial u}{\partial t} + \frac{\partial f(u)}{\partial x} = 0,
+   	\end{equation}
+   	\textbf{Step.1}
+   	To achieve seventh-order accuracy, a 7-point stencil is used:
+   	\begin{equation}
+   		\left\{j-4, \; j-3, \; j-2, \; j-1, \; j, \; j+1, \; j+2, \; j+3 \right\}
+   	\end{equation}
+   	By using coeff-schemes.py to employ a Taylor series expansion, the coefficients can be uniquely determined.
+   	\begin{equation}
+   		f'_j=\left(3f_{j-4}-28f_{j-3}+126f_{j-2}-420u_{j-1}+105u_{j}+252u_{j+1}-42u_{j+2}+4u_{j+3}\right)/420\Delta x, \;
+   	\end{equation}
+   	\begin{equation}
+   		f'_j=\left({f}_{j+1/2}^{Upwind7}-{f}_{j-1/2}^{Upwind7}\right)/\Delta x
+   		\label{par}
+   	\end{equation}
+   	\begin{subequations}
+   		\begin{equation}
+   			{f}_{j+1/2}^{Upwind7}=a_1f_{j-3}+a_2f_{j-2}+a_3f_{j-1}+a_4f_{j}+a_5f_{j+1}+a_6f_{j+2}+a_7f_{j+3}
+   		\end{equation}
+   		\begin{equation}
+   			{f}_{j-1/2}^{Upwind7}=a_1f_{j-4}+a_2f_{j-3}+a_3f_{j-2}+a_4f_{j-1}+a_5f_{j}+a_6f_{j+1}+a_7f_{j+2}
+   		\end{equation}
+   		\label{num_flux}
+   	\end{subequations}
+   	Substituting Eqs.\ref{num_flux} into Eq.\ref{par}, 
+   	\begin{equation}
+   		{f}_{j+1/2}^{Upwind7} = \left(-3f_{j-3}+25f_{j-2}-101f_{j-1}+319u_{j}+214u_{j+1}-38u_{j+2}+4u_{j+3}\right)/420
+   		\label{up0}
+   	\end{equation}
+   	\textbf{Step.2}
+   	The stencil is divided into four overlapping substencils:
+   	\begin{subequations}
+   		\begin{equation}
+   			f_{j+1/2}^{(1)} = a_1^{(1)}f_{j-3}+a_2^{(1)}f_{j-2}+a_3^{(1)}f_{j-1}+a_4^{(1)}f_{j}\
+   		\end{equation}
+   		\begin{equation}   		
+   			f_{j+1/2}^{(2)} = a_1^{(2)}f_{j-2}+a_2^{(2)}f_{j-1}+a_3^{(2)}f_{j}+a_4^{(2)}f_{j+1}
+   		\end{equation}
+   		\begin{equation}
+   			f_{j+1/2}^{(3)} = a_1^{(3)}f_{j-1}+a_2^{(3)}f_{j}+a_3^{(3)}f_{j+1}+a_4^{(3)}f_{j+2}
+   		\end{equation}
+   		\begin{equation}
+   			f_{j+1/2}^{(4)} = a_1^{(4)}f_{j}+a_2^{(4)}f_{j+1}+a_3^{(4)}f_{j+2}+a_4^{(4)}f_{j+3}
+   		\end{equation}
+   	\end{subequations}
+   	By using coeff-schemes.py to employ a Taylor series expansion, the coefficients can also be uniquely determined.
+   	\begin{subequations}
+   		\begin{equation}
+   			f_{j+1/2}^{(1)} = \left(-3f_{j-3}+13f_{j-2}-23f_{j-1}+25f_{j}\right)/12
+   		\end{equation}
+   		\begin{equation}   		
+   			f_{j+1/2}^{(2)} = \left( f_{j-2}-5f_{j-1}+13f_{j}+3f_{j+1}\right)/12
+   		\end{equation}
+   		\begin{equation}
+   			f_{j+1/2}^{(3)} = \left(-f_{j-1}+7f_{j}+7f_{j+1}-f_{j+2}\right)/12
+   		\end{equation}
+   		\begin{equation}
+   			f_{j+1/2}^{(4)} = \left(3f_{j}+13f_{j+1}-5f_{j+2}+f_{j+3}\right)/12
+   		\end{equation} 
+   		\label{up1} 
+   	\end{subequations}
+   	\textbf{Step.3}
+   	Identify ideal weight
+   	\begin{equation}
+   		f_{j+1/2}^{Upwind7} = C_1f_{j+1/2}^{(1)}+C_2f_{j+1/2}^{(2)}+C_3f_{j+1/2}^{(3)}+C_4f_{j+1/2}^{(4)}
+   		\label{up3}
+   	\end{equation}
+   	The coefficients $C_k$ can be easily induced by Eq.\ref{up0}, Eqs.\ref{up1} and Eq.\ref{up3}.
+   	\begin{equation}
+		C_1 = \frac{1}{35}, \;
+		C_2 = \frac{12}{35}, \;
+		C_3 = \frac{18}{35}, \;
+		C_4 = \frac{4}{35}
+   	\end{equation}
+   	\begin{equation}
+   		f_{j+1/2}^{Upwind7} = \left(f_{j+1/2}^{(1)}+12f_{j+1/2}^{(2)}+18f_{j+1/2}^{(3)}+4f_{j+1/2}^{(4)}\right)/35
+   	\end{equation}
+   	\textbf{Step.4}
+   	Construct weighted expression of WENO flux
+   	\begin{subequations}
+   		\begin{equation}
+	   		f_{j+1/2}^{WENO} = 	\omega_1f_{j+1/2}^{(1)}+\omega_2f_{j+1/2}^{(2)}+\omega_3f_{j+1/2}^{(3)}+\omega_4f_{j+1/2}^{(4)}
+   		\end{equation}
+   		\begin{equation}
+   			\omega_k=\frac{\alpha_k}{\alpha_1+\alpha_2+\alpha_3+\alpha_4}, \;
+   			\alpha_k=\frac{C_k}{\left(\varepsilon+{IS}_k\right)^p}, \quad\quad
+   			p=2,\;\varepsilon=10^{-6}   			
+   		\end{equation}
+   	\end{subequations}
+   	\textbf{Step.5}
+   	Give the expression of the smoothness measurement of the flux function on the k-th candidate stencil.
+   	\begin{equation}
+   		\begin{aligned}
+   			{IS}_k=&\sum_{l=1}^{r-1}\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\Delta x^{2l-1}\left[\frac{\partial^l}{\partial x^l}q_k(x)\right]^2dx\\
+   			=&\Delta x\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left[\frac{\partial}{\partial x}q_k(x)\right]^2dx
+   			+\Delta x^3\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left[\frac{\partial^2}{\partial x^2}q_k(x)\right]^2dx
+   			+\Delta x^5\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left[\frac{\partial^3}{\partial x^3}q_k(x)\right]^2dx
+   		\end{aligned}
+   	\end{equation}
+   	\begin{equation}
+   		q_k(x)=f_j+(x-x_j){f'_j}^{(k)}+\frac{1}{2}(x-x_j)^2{f''_j}^{(k)}+\frac{1}{6}(x-x_j)^3{f'''_j}^{(k)}
+   	\end{equation}
+   	\begin{equation}
+   		\begin{aligned}
+   			{IS}_k=&\Delta x\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left[{f'_j}^{(k)}+(x-x_j){f''_j}^{(k)}+\frac{1}{2}(x-x_j)^2{f'''_j}^{(k)}\right]^2dx\\
+   			&+\Delta x^3\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left[{f''_j}^{(k)}+(x-x_j){f'''_j}^{(k)}\right]^2dx\\
+   			&+\Delta x^5\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left[{f'''_j}^{(k)}\right]^2dx\\
+   			=&\Delta x\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left({f'_j}^{(k)}\right)^2+\left((x-x_j){f''_j}^{(k)}\right)^2+\left(\frac{1}{2}(x-x_j)^2{f'''_j}^{(k)}\right)^2\\
+   			&+2(x-x_j){f'_j}^{(k)}{f''_j}^{(k)}+(x-x_j)^2{f'_j}^{(k)}{f'''_j}^{(k)}+(x-x_j)^3{f''_j}^{(k)}{f'''_j}^{(k)}dx\\
+   			&+\Delta x^3\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left({f''_j}^{(k)}\right)^2+2(x-x_j){f''_j}^{(k)}{f'''_j}^{(k)}+\left((x-x_j){f'''_j}^{(k)}\right)^2dx\\
+   			&+\Delta x^5\int_{x_{j-1/2}}^{x_{j+1/2}}
+   			\left({f'''_j}^{(k)}\right)^2dx\\
+   			=&
+   			\left(\Delta x{f'_j}^{(k)}\right)^2
+   			+\frac{1}{12}\left(\Delta x^2{f''_j}^{(k)}\right)^2
+   			+\frac{1}{320}\left(\Delta x^3{f'''_j}^{(k)}\right)^2
+   			+\frac{1}{12}\left(\Delta x{f'_j}^{(k)}\right)\left(\Delta x^3{f'''_j}^{(k)}\right)\\
+   			&+\left(\Delta x^2{f''_j}^{(k)}\right)^2
+   			+\frac{1}{12}\left(\Delta x^3{f'''_j}^{(k)}\right)^2\\
+   			&+\left(\Delta x^3{f'''_j}^{(k)}\right)^2\\
+   			=&\left(\Delta x{f'_j}^{(k)}\right)^2
+   			+\frac{13}{12}\left(\Delta x^2{f''_j}^{(k)}\right)^2
+   			+\frac{1043}{960}\left(\Delta x^3{f'''_j}^{(k)}\right)^2
+   			+\frac{1}{12}\left(\Delta x{f'_j}^{(k)}\right)\left(\Delta x^3{f'''_j}^{(k)}\right)\\
+   		\end{aligned}
+   	\end{equation}
+   	Using coeff-scheme.py to calculate ${f_j^n}^{(k)}$,
+   	\begin{subequations}
+   		\begin{equation}
+   			\begin{cases}
+   				{f'_{j}}^{(1)} = \left(-2f_{j-3}+9f_{j-2}-18f_{j-1}+11f_{j}\right)/6\Delta x\\
+   				{f''_{j}}^{(1)} = \left(-f_{j-3}+4f_{j-2}-5f_{j-1}+2f_{j}\right)/\Delta x^2\\
+   				{f''_{j}}^{(1)} = \left(-f_{j-3}+3f_{j-2}-3f_{j-1}+f_{j}\right)/\Delta x^3\\
+   			\end{cases}
+   		\end{equation}
+   		\begin{equation}
+   			\begin{cases}
+   				{f'_{j}}^{(2)} = \left(f_{j-2}-6f_{j-1}+3f_{j}+2f_{j+1}\right)/6\Delta x\\
+   				{f''_{j}}^{(2)} = \left(f_{j-1}-2f_{j}+f_{j+1}\right)/\Delta x^2\\
+   				{f''_{j}}^{(2)} = \left(-f_{j-2}+3f_{j-1}-3f_{j}+f_{j+1}\right)/\Delta x^3\\
+   			\end{cases}
+   		\end{equation}
+   		\begin{equation}
+   			\begin{cases}
+   				{f'_{j}}^{(3)} = \left(-2f_{j-1}-3f_{j}+6f_{j+1}-f_{j+2}\right)/6\Delta x\\
+   				{f''_{j}}^{(3)} = \left(f_{j-1}-2f_{j}+f_{j+1}\right)/\Delta x^2\\
+   				{f''_{j}}^{(3)} = \left(-f_{j-1}+3f_{j}+3f_{j+1}+f_{j+2}\right)/\Delta x^3\\
+   			\end{cases}
+   		\end{equation}
+   		\begin{equation}
+   			\begin{cases}
+   				{f'_{j}}^{(4)} = \left(-11f_{j}+18f_{j+1}-9f_{j+2}+2f_{j+3}\right)/6\Delta x\\
+   				{f''_{j}}^{(4)} = \left(2f_{j}-5f_{j+1}+4f_{j+2}-f_{j+3}\right)/\Delta x^2\\
+   				{f''_{j}}^{(4)} = \left(-f_{j}+3f_{j+1}-3f_{j+2}+f_{j+3}\right)/\Delta x^3\\
+   			\end{cases}
+   		\end{equation}
+   	\end{subequations}
+   	Thus, smoothness indicators can be deduced as,
+   	\begin{equation}
+   		\begin{cases}
+   			{IS}_1=&\frac{1}{36}\left(-2f_{j-3}+9f_{j-2}-18f_{j-1}+11f_{j}\right)^2\\
+   			&+\frac{13}{12}\left(-f_{j-3}+4f_{j-2}-5f_{j-1}+2f_{j}\right)^2\\
+   			&+\frac{1043}{960}\left(-f_{j-3}+3f_{j-2}-3f_{j-1}+f_{j}\right)^2\\
+   			&+\frac{1}{72}\left(-2f_{j-3}+9f_{j-2}-18f_{j-1}+11f_{j}\right)
+   			\left(-f_{j-3}+3f_{j-2}-3f_{j-1}+f_{j}\right)\\\\
+   			{IS}_2=&\frac{1}{36}\left(f_{j-2}-6f_{j-1}+3f_{j}+2f_{j+1}\right)^2\\
+   			&+\frac{13}{12}\left(f_{j-1}-2f_{j}+f_{j+1}\right)^2\\
+   			&+\frac{1043}{960}\left(-f_{j-2}+3f_{j-1}-3f_{j}+f_{j+1}\right)^2\\
+   			&+\frac{1}{72}\left(f_{j-2}-6f_{j-1}+3f_{j}+2f_{j+1}\right)
+   			\left(-f_{j-2}+3f_{j-1}-3f_{j}+f_{j+1}\right)\\\\
+   			{IS}_3=&\frac{1}{36}\left(-2f_{j-1}-3f_{j}+6f_{j+1}-f_{j+2}\right)^2\\
+   			&+\frac{13}{12}\left(f_{j-1}-2f_{j}+f_{j+1}\right)^2\\
+   			&+\frac{1043}{960}\left(-f_{j-1}+3f_{j}+3f_{j+1}+f_{j+2}\right)^2\\
+   			&+\frac{1}{72}\left(-2f_{j-1}-3f_{j}+6f_{j+1}-f_{j+2}\right)
+   			\left(-f_{j-1}+3f_{j}+3f_{j+1}+f_{j+2}\right)\\\\
+   			{IS}_4=&\frac{1}{36}\left(-11f_{j}+18f_{j+1}-9f_{j+2}+2f_{j+3}\right)^2\\
+   			&+\frac{13}{12}\left(2f_{j}-5f_{j+1}+4f_{j+2}-f_{j+3}\right)^2\\
+   			&+\frac{1043}{960}\left(-f_{j}+3f_{j+1}-3f_{j+2}+f_{j+3}\right)^2\\
+   			&+\frac{1}{72}\left(-11f_{j}+18f_{j+1}-9f_{j+2}+2f_{j+3}\right)
+   			\left(-f_{j}+3f_{j+1}-3f_{j+2}+f_{j+3}\right)\\
+   		\end{cases}
+   	\end{equation}
+  	In the positive flux finite-difference scheme, replacing the subscript $j+k$ with $j-k$ produces the negative flux scheme with the exception that the Eq.\ref{par} remains unchanged.Then, the final flux is reconstructed.
+\end{document}

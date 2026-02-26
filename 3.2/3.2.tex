@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{newtxtext, newtxmath}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{graphicx}
+
+\title{Chapter 3 - Question 2}
+\author{Zhiyuan Chen - 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+   	
+   	For the wave equation:
+   	\begin{equation}
+   	\frac{\partial u}{\partial t} + a \frac{\partial u}{\partial x} = 0, \quad a > 0
+   	\end{equation}
+   	we construct the difference scheme:
+   \begin{equation}
+   	\frac{1}{\Delta t} (u_j^{n+1} - u_j^n) = -a \frac{1}{2\Delta x} (u_{j+1}^n - u_{j-1}^n)
+   	\end{equation}
+   	Let:
+   	\begin{equation}
+   	\varepsilon_j^n = G^n e^{i k x_j}
+   	\end{equation}
+   	Substituting into the equation, we get:
+   	\begin{equation}
+   	\frac{G^{n+1} - G^n}{\Delta t} e^{i k x_j} = -a G^n e^{i k x_j} \frac{1}{2\Delta x} (e^{i k \Delta x} - e^{-i k \Delta x})
+   	\end{equation}
+   	Simplifying this expression yields:
+   	\begin{equation}
+   	G^{n+1} - G^n = -\sigma G^n \frac{e^{i \alpha} - e^{-i \alpha}}{2}
+   	\end{equation}
+   	Using Euler's formula \(e^{ix} = \cos x + i \sin x\), we find the amplification factor:
+   	\begin{equation}
+   	G^{n+1} = G^n (1 - i \sigma \sin \alpha)
+   	\end{equation}
+   	Let the amplification factor be:
+   	\begin{equation}
+   	G = \frac{G^{n+1}}{G^n}
+   	\end{equation}
+   	The stability condition requires \(|G| \leq 1\) for all \(\alpha\). However, we find:
+   	\begin{equation}
+   	|G|^2 = 1 + \sigma^2 (\sin \alpha)^2 \geq 1
+   	\end{equation}
+   	This does not satisfy the stability condition, hence the scheme is unstable.
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass{article}
+\usepackage{amsmath}  % 提供高级数学公式环境
+\usepackage{amssymb}  % 提供额外的数学符号
+\usepackage{mathtools} % 提供扩展的数学排版工具
+\usepackage{newtxtext, newtxmath} % 使用 Times New Roman 字体
+
+\title{Chapter 2 - Question 1}
+\author{Zhiyuan Chen - 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	The N-S equations are given as,
+	\begin{equation}
+		\rho_1 (u_1 - Z_1) = \rho^* (u^* - Z_1)
+	\end{equation}
+	\begin{equation}
+		\Rightarrow \rho^* = \rho_1 \cdot \frac{u_1 - Z_1}{u^* - Z_1}
+	\end{equation}
+	\begin{equation}
+		\rho_1 u_1 (u_1 - Z_1) + p_1 = \rho^* u^* (u^* - Z_1) + p^* \label{momentum}
+	\end{equation}
+	\begin{equation}
+		\Rightarrow \rho_1 (u_1 - u^*) (u_1 - Z_1) = p^* - p_1 \notag
+	\end{equation}
+	\begin{equation}
+		\Rightarrow Z_1 = u_1 - \frac{p^* - p_1}{\rho_1 (u_1 - u^*)} \label{Z}
+	\end{equation}
+	\begin{equation}
+		\Rightarrow \rho^* = \rho_1 \cdot \frac{\frac{p^* - p_1}{\rho_1 (u_1 - u^*)}}{u^* - u_1 + \frac{p^* - p_1}{\rho_1 (u_1 - u^*)}} \notag
+	\end{equation}
+	\begin{equation}
+		\Rightarrow \rho^* = \frac{p^*-p_1}{p^* - p_1 - \rho_1 (u_1 - u^*)^2} \label{rho}
+	\end{equation}
+	\begin{equation}
+		E_1 (u_1 - Z_1) + u_1 p_1 = E^* (u^* - Z_1) + p^* u^*
+	\end{equation}
+	\begin{equation}
+		\left( \frac{p_1}{\gamma - 1} + \rho_1 \frac{u_1^2}{2} \right) (u_1 - Z_1) + u_1 p_1 
+		= \left( \frac{p^*}{\gamma - 1} + \rho^* \frac{u^{*2}}{2} \right) (u^* - Z_1) + u^* p^* \label{energy}
+	\end{equation}
+	Performing the operation $(\ref{energy}) - (\ref{momentum}) \times \frac{u^*}{2}$ and substituting equations (\ref{Z}) and (\ref{rho}) into (\ref{energy}), assuming $p^*$ is known:
+	\begin{equation}
+		\left( \frac{p_1}{\gamma - 1} + \rho_1 \frac{u_1 (u_1 - u^*)}{2} \right) (u_1 - Z_1) 
+		+ \left( u_1 - \frac{u^*}{2} \right) p_1 
+		= \frac{p^*}{\gamma - 1} (u^* - Z_1) + \frac{u^* p^*}{2}
+	\end{equation}
+	\begin{equation}
+		\left( \frac{p_1}{\gamma - 1} + \rho_1 \frac{u_1 (u_1 - u^*)}{2} \right) \frac{p^* - p_1}{\rho_1 (u_1 - u^*)}
+		+ \left( u_1 - \frac{u^*}{2} \right) p_1 
+		= \frac{p^*}{\gamma - 1} \left( u^* - u_1 + \frac{p^* - p_1}{\rho_1 (u_1 - u^*)} \right) + \frac{u^* p^*}{2}
+	\end{equation}
+	\begin{equation}
+		\frac{p_1 (p^* - p_1)}{(\gamma - 1) \rho_1} 
+		+ \frac{u_1 (p^* - p_1) (u_1 - u^*)}{2} 
+		+ \left( u_1 - \frac{u^*}{2} \right) p_1 (u_1 - u^*) \notag
+	\end{equation}
+	\begin{equation}
+		= -\frac{p^*}{\gamma - 1} (u_1 - u^*)^2 
+		+ \frac{p^* (p^* - p_1)}{\rho_1 (\gamma - 1)} 
+		+ \frac{u^* (u_1 - u^*) p^*}{2}
+	\end{equation}
+	\begin{equation}
+		\frac{p^*}{\gamma - 1} (u_1 - u^*)^2 
+		+ \left( \frac{u_1 (p^* - p_1)}{2} + \left( u_1 - \frac{u^*}{2} \right) p_1 - \frac{u^* p^*}{2} \right) (u_1 - u^*)
+		- \frac{(p_1 - p^*)^2}{(\gamma - 1) \rho_1} = 0
+	\end{equation}
+	\begin{equation}
+		\frac{p^*}{\gamma - 1} (u_1 - u^*)^2 
+		+ \frac{p_1 + p^*}{2} (u_1 - u^*)^2 
+		- \frac{(p_1 - p^*)^2}{(\gamma - 1) \rho_1} = 0
+	\end{equation}
+	\begin{equation}
+		\frac{(\gamma - 1) p_1 + (\gamma + 1) p^*}{2 (\gamma - 1)} (u_1 - u^*)^2 
+		= \frac{(p_1 - p^*)^2}{(\gamma - 1) \rho_1}
+	\end{equation}
+	\begin{equation}
+		u^* = u_1 - \frac{p^* - p_1}{\sqrt{\frac{(\gamma - 1) p_1 + (\gamma + 1) p^*}{2} \rho_1}}
+	\end{equation}
+	\begin{equation}
+		u^* = u_1 - \frac{p^* - p_1}{\sqrt{\frac{(\gamma - 1) p_1}{2} + \frac{(\gamma + 1) p^*}{2}}}
+	\end{equation}
+	Simplifying further, we arrive at:
+	\begin{equation}
+		u^* = u_1 - \frac{p^* - p_1}{\rho_1 c_1 \sqrt{\frac{\gamma - 1}{2 \gamma} + \frac{(\gamma + 1) p^*}{2 \gamma p_1}}}
+	\end{equation}
+	
+\end{document}

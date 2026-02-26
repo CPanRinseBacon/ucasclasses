@@ -1,0 +1,91 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{newtxtext, newtxmath}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{graphicx}
+
+\title{Chapter 9 - Question 1}
+\author{Zhiyuan Chen - 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	\section{Question}
+	\begin{figure}[H]
+		\centerline{\includegraphics[width=\textwidth]{question.png}}
+		\label{fig:question}
+	\end{figure}
+	
+	\section{Solution}
+	
+	\subsection{Overview}
+	This program generates a computational mesh around an airfoil using Newton's method and Successive Gauss-Seidel (SGS) iteration. It outputs a structured grid saved in a \texttt{.dat} file for further simulation or visualization.
+	
+	\subsection{Step 1: Define the grid and constants}
+	The domain is divided into $M = 301$ in the horizontal direction and $N = 100$ in the vertical direction.
+	Important constants include:
+	\begin{itemize}
+		\item $R = 3.0$: radius
+		\item $L = 6.0$: length
+		\item \texttt{third}, \texttt{half}, \texttt{wall\_domain}: subdivisions of the domain for different mesh regions
+	\end{itemize}
+	
+	\subsection{Step 2: Calculate wall scaling parameters using Newton's method}
+	The code uses the functions:
+	\[
+	F(b, k) = e^b -1 - k \left(e^{b/(N-1)} -1 \right),
+	\]
+	\[
+	F'(b, k) = e^b - \frac{k}{N-1} e^{b/(N-1)},
+	\]
+	to iteratively compute stretching coefficients $A$ and $b$ to control the wall mesh density.
+	
+	\subsection{Step 3: Initialize the mesh}
+	The \texttt{ini()} function initializes:
+	\begin{itemize}
+		\item Inlet: Linear distribution along the upper and lower boundaries.
+		\item Outlet: Exponentially stretched distribution using $A$ and $b$.
+		\item Wall (airfoil region): Fine mesh near the nose using exponential refinement, coarser downstream.
+		\item Interior points: Linear interpolation between boundaries.
+	\end{itemize}
+	
+	\subsection{Step 4: Perform grid smoothing with SGS iteration}
+	The \texttt{SGS()} function updates interior points by solving:
+	\[
+	\alpha \frac{\partial^2 x}{\partial \xi^2} + 2\beta \frac{\partial^2 x}{\partial \xi \partial \eta} + \gamma \frac{\partial^2 x}{\partial \eta^2} = -\phi,
+	\]
+	where $\alpha$, $\beta$, $\gamma$ are computed from metric terms, and $\phi$, $\psi$ represent source terms. The iteration stops when the maximum residual $res$ drops below $10^{-5}$.
+	
+	\subsection{Step 5: Output the mesh}
+	The \texttt{output()} function writes the mesh to a file named:
+	\[
+	\texttt{mesh\_301\_100.dat},
+	\]
+	in Tecplot format with variables $x$, $y$.
+	
+	\subsection{Code Snippet}
+	Below is a representative code snippet:
+	\begin{lstlisting}[language=C++]
+		void get_wall_A_b(ll h2, ll hn){
+			A = b = 100;
+			ll b_old = 1;
+			ll k = hn/h2;
+			while(abs(b - b_old) > 1e-10){
+				b_old = b;
+				b = b_old - func_F(b_old, k) / func_FF(b_old, k);
+			}
+			A = hn / (exp(b) - 1);
+		}
+	\end{lstlisting}
+	
+	\subsection{Results}
+	The program outputs a high-quality, body-fitted mesh that smoothly transitions from fine near the airfoil nose to coarse away from it. This mesh can be used for CFD simulations.
+	
+	\subsection{Conclusion}
+	The C++ program successfully constructs a structured mesh around an airfoil using Newton's method and SGS smoothing. It demonstrates key numerical techniques such as iterative solvers, coordinate transformations, and mesh generation, which are foundational in computational fluid dynamics.
+	
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{newtxtext, newtxmath}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{graphicx}
+
+\title{Chapter 6 - Question 1}
+\author{Zhiyuan Chen - 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+   	\section{Question}
+   	\begin{figure}[H]
+   		\centerline{\includegraphics[width=\textwidth]{question.png}}
+   		\label{fig:question}
+   	\end{figure}
+   	\section{Solution}
+   	Using Steger-Warming FVS method:
+   	\begin{itemize}
+   		\item [1)] Update Conservation Variables
+   		\item [2)] Calculate $\rho,u,p$
+   		\item [3)] Calculate $\lambda_1 = u, \lambda_2 = u-c, \lambda_3 = u+c,$
+   		\item [4)] Calculate $\lambda_k^+, \lambda_k^-$
+   		\begin{equation}
+   			\lambda_k^\pm = \frac{\lambda_k \pm \left(\lambda_k^2 + \epsilon^2\right)^{1/2}}{2}
+   		\end{equation}
+   		\item [4)] Substituting these values to get $f^+, f^-$
+   		\begin{equation}
+   			\widetilde{f}(\widetilde{\lambda}) = \frac{\rho}{2\gamma}
+   			\begin{bmatrix}
+   				2(\gamma - 1)\widetilde{\lambda_1}+\widetilde{\lambda_2}+\widetilde{\lambda_3}\\
+   				2(\gamma - 1)\widetilde{\lambda_1}u+\widetilde{\lambda_2}(u-c)+\widetilde{\lambda_3}(u+c)\\
+   				(\gamma - 1)\widetilde{\lambda_1}u^2+\frac{\widetilde{\lambda_2}}{2}(u-c)^2+\frac{\widetilde{\lambda_3}}{2}(u+c)^2+w\\
+   			\end{bmatrix}
+   		\end{equation}
+   		where $w = \frac{(3-\gamma)(\widetilde{\lambda_2}+\widetilde{\lambda_3})c^2}{2(\gamma-1)},\quad
+   		f^+ = \widetilde{f}(\lambda^+),f^- = \widetilde{f}(\lambda^-),
+   		$
+   		\item [5)] 5-Order WENO differential scheme to calculate $\frac{\partial f^+}{\partial x}$ and $\frac{\partial f^-}{\partial x}$ respectively
+   		\newline For $a>0$,
+   		\begin{equation}
+   			{f_j'}^{WENO}=\left(f_{j+1/2}^{WENO}-f_{j-1/2}^{WENO}\right)/\Delta x
+   		\end{equation}
+   		\begin{equation}
+   			f_{j+1/2}^{WENO}=\omega_1 f_{j+1/2}^{(1)} + \omega_2 f_{j+1/2}^{(2)} + \omega_3 f_{j+1/2}^{(3)}
+   		\end{equation}
+   		\begin{subequations}
+   			\begin{equation}
+   				f_{j+1/2}^{(1)} = 1/3f_{j-2} - 7/6f_{j-1} + 11/6f{j}
+   			\end{equation}
+   			\begin{equation}
+   				f_{j+1/2}^{(2)} = -1/6f_{j-1} +5/6f_{j} + 1/3f{j+1}
+   			\end{equation}
+   			\begin{equation}
+   				f_{j+1/2}^{(3)} = 1/3f_{j} +5/6f_{j+1} -1/6f{j+2}
+   			\end{equation}
+   		\end{subequations}
+   		\begin{equation}
+   			\omega_k=\frac{\alpha_k}{\alpha_1+\alpha_2+\alpha_3}, \quad
+   			\alpha_k=\frac{C_k}{(\varepsilon+IS_k)^p}, \quad
+   			p=2,\varepsilon=10^{-6}
+   		\end{equation}
+   		\begin{equation}
+   			C_1 = 1/10,C_2=6/10,C_3=3/10
+   		\end{equation}
+   		\begin{subequations}
+   			\begin{equation}
+   				IS_1 = \frac{1}{4}  \left( f_{i-2} - 4f_{i-1} + 3f_{i} \right)^2
+   				+\frac{13}{12} \left( f_{i-2} - 2f_{i-1} + f_{i} \right)^2,\\
+   			\end{equation}
+   			\begin{equation}
+   				IS_2 = \frac{1}{4}  \left( f_{i-1} - f_{i+1} \right)^2
+   				+ \frac{13}{12} \left( f_{i-1} - 2f_{i} + f_{i+1} \right)^2,\\
+   			\end{equation}
+   			\begin{equation}
+   				IS_3 = \frac{1}{4}  \left( 3f_{i} - 4f_{i+1} + f_{i+2} \right)^2
+   				+ \frac{13}{12} \left( f_{i} - 2f_{i+1} + f_{i+2} \right)^2.
+   			\end{equation}
+   		\end{subequations}
+   		For $a < 0 $, by exploiting symmetry, the negative flux differential scheme can be obtained by substituting each index $j+k$ in the positive flux differential scheme with $j - k$
+   		\item [6)] Calculate $\frac{\partial f}{\partial x} = \frac{\partial f^+}{\partial x} + \frac{\partial f^-}{\partial x}$
+   		\item [7)] The time integration is performed using the TVD Runge-Kutta scheme.
+   		\begin{equation}
+   			\begin{aligned}
+   				&U^{(1)}=U^n+\Delta tQ\left(U^n\right)\\
+   				&U^{(2)}=3/4U^n+1/4\left[U^{(1)}+\Delta tQ(U^{(1)})\right]\\
+   				&U^{n+1}=1/3U^n+2/3\left[U^{(2)}+\Delta tQ(U^{(2)})\right]
+   			\end{aligned}
+   		\end{equation}
+   	\end{itemize}
+   	\section{Results}
+   		\begin{figure}[H]
+   		\centerline{\includegraphics[width=\textwidth]{Result.eps}}
+   		\label{fig:Result}
+   	\end{figure}
+   	The numerical solution demonstrates relatively good agreement with the exact solution in the field.And slight oscillations are observed in the numerical solution near the steep gradients.
+\end{document}

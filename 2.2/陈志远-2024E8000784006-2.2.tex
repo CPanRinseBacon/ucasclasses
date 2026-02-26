@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath}  % 提供高级数学公式环境
+\usepackage{amssymb}  % 提供额外的数学符号
+\usepackage{mathtools} % 提供扩展的数学排版工具
+\usepackage{newtxtext, newtxmath} % 使用 Times New Roman 字体
+
+\title{Chapter 2 - Question 2}
+\author{Zhiyuan Chen - 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	The isentropic equations are given as,
+	\begin{gather}
+		\frac{p^*}{(\rho^*)^\gamma}=\frac{p_1}{(\rho_1)^\gamma}\\
+		\frac{(p^*)^\gamma(p^*)^{1-\gamma}}{(\rho^*)^\gamma}
+		=\frac{(p_1)^\gamma(p_1)^{1-\gamma}}{(\rho_1)^\gamma} \notag\\
+		\frac{p^*\rho_1}{\rho^*p_1}
+		=\left(\frac{p_1}{p^*}\right)^\frac{1-\gamma}{\gamma}\\
+		u_1+\frac{2c_1}{\gamma-1}=u^*+\frac{2c^*}{\gamma-1}
+	\end{gather}
+	Substituting (2) into (3),
+	\begin{equation}
+		u^*-u_1=\frac{2(c_1-c^*)}{\gamma-1}
+		=\frac{2c_1}{\gamma-1}\left(1-\frac{c^*}{c_1}\right)
+		=\frac{2c_1}{\gamma-1}\left(1-\sqrt\frac{p^*\rho_1}{p_1\rho^*}\right)
+		=\frac{2c_1}{\gamma-1}\left[1-\left(\frac{p_1}{p^*}\right)^\frac{1-\gamma}{2\gamma}\right]
+	\end{equation}
+	So,
+	\begin{equation}
+		u^*=u_1-\frac{2c_1}{\gamma-1}\left[\left(\frac{p_1}{p^*}\right)^\frac{1-\gamma}{2\gamma}-1\right]
+	\end{equation}
+	
+\end{document}

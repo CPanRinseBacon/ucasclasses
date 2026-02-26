@@ -1,0 +1,167 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{newtxtext, newtxmath}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{graphicx}
+
+\title{Chapter 9 - Question 1}
+\author{Zhiyuan Chen – 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	\section{Question}
+	\begin{figure}[H]
+		\centerline{\includegraphics[width=\textwidth]{question.png}}
+		\label{fig:question}
+	\end{figure}
+	
+	\section{Solution}
+	This program generates a structured grid around a blunt body (airfoil) and then applies a Gauss–Seidel iteration to transform the physical domain into the computational domain by sovling the Laplace equations.  The domain is symmetric about the \(x\)-axis, with refined spacing near the leading edge and an exponential distribution toward the outlet.
+
+	\subsection{Grid Initialization (\texttt{ini()})}
+	The initialization routine builds three boundary segments:
+	
+	\begin{itemize}
+		\item \textbf{Inlet boundary:}  
+		Uniform spacing \(\Delta x\) in \(x\), with \(y=R\) on the top and \(y=-R\) on the bottom.  
+		\item \textbf{Outlet boundary:}  
+		An exponential distribution in \(y\) is created via parameters \(A,b\).
+		\begin{equation}
+			h_j = A(e^{bs_j} - 1), \quad\left(s_j = (j-1)/(N-1)\right)
+		\end{equation}
+		Applying the boundary conditions,
+		\begin{subequations}
+			\begin{equation}
+				h_2 = h_w = 1e^{-3}*H
+			\end{equation}
+			\begin{equation}
+				h_N = H
+			\end{equation}
+		\end{subequations}
+		We can get,
+		\begin{equation}
+			e^b -1 \;-\; k\bigl(e^{b/(N-1)}-1\bigr)=0,
+			\quad k = \frac{h_n}{h_2}\,,
+		\end{equation}
+		Solve by Newton’s method in \texttt{get\_wall\_A\_b()}.  
+		\item \textbf{Wall boundary (around the airfoil):}
+		\begin{itemize}
+			\item Downstream of the body: uniform spacing within equal length.
+			\item On the airfoil surface: an exponential \(x\)-distribution refined near the nose, and the \(y\)-coordinate given by the NACA 0012 curve.
+		\end{itemize}
+	\end{itemize}
+	
+	Interior points are then filled by linear interpolation between the corresponding inlet and wall points.
+	
+	\subsection{Exponential Spacing Function (\texttt{get\_wall\_A\_b()})}
+	We solve for \(b\) by Newton–Raphson on
+	\[
+	F(b)=e^b-1 - k\bigl(e^{b/(N-1)}-1\bigr)=0,
+	\]
+	with derivative
+	\[
+	F'(b)=e^b - \frac{k}{\,N-1\,}e^{b/(N-1)}.
+	\]
+	Once \(b\) converges, \(A = \tfrac{h_n}{e^b-1}\).  This yields \(y = A(e^{b s}-1)\) with \(s\in[0,1]\).
+	
+	\subsection{SGS method (\texttt{SGS()})}
+	Divide the physical space into C shape simply - connected domain 
+	\begin{figure}[H]
+		\centerline{\includegraphics[width=\textwidth]{domain.eps}}
+		\label{fig:domain}
+	\end{figure}
+	For Laplace equations,
+	\begin{subequations}
+		\begin{equation}
+			\frac{\partial^2 \xi}{\partial x^2}
+			+\frac{\partial^2 \xi}{\partial y^2}
+			=P(x,y)=0
+		\end{equation}
+		\begin{equation}
+			\frac{\partial^2 \eta}{\partial x^2}
+			+\frac{\partial^2 \eta}{\partial y^2}
+			=Q(x,y)=0
+		\end{equation}
+	\end{subequations}
+	There are,
+	\begin{subequations}
+		\begin{equation}
+			\alpha x_{\xi\xi}+2\beta x_{\xi\eta} +\gamma x_{\eta\eta}=\varphi
+		\end{equation}
+		\begin{equation}
+			\alpha y_{\xi\xi}+2\beta y_{\xi\eta} +\gamma y_{\eta\eta}=\psi
+		\end{equation}
+		\begin{equation}
+			\alpha = x^2_\eta + y^2_\eta,\quad
+			\beta = -\left(
+			x_\xi x_\eta + y_\xi y_\eta\right), \quad
+			\gamma = x^2_\xi + y^2_\xi
+		\end{equation}
+		\begin{equation}
+			\varphi = -J^{-2}\left(Px_{\xi} + Qx_{\eta}\right)=0,\quad
+			\psi = -J^{-2}\left(Py_{\xi} + Qy_{\eta}\right)=0
+		\end{equation}
+	\end{subequations}
+	where
+	\begin{subequations}
+		\begin{equation}
+			x_\xi = \left(x_{i+1,j} - x_{i-1,j}\right)/2 \quad
+			x_\eta = \left(x_{i,j+1} - x_{i,j-1}\right)/2
+		\end{equation}
+		\begin{equation}
+			x_{\xi\xi} = x_{i+1,j} + x_{i-1,j} - 2x_{i,j}\quad
+			x_{\eta\eta} = x_{i,j+1} + x_{i,j-1} - 2x_{i,j}
+		\end{equation}
+		\begin{equation}
+			x_{\xi\eta} = x_{i+1,j} + x_{i-1,j} + x_{i,j+1} + x_{i,j-1} - 4x_{i,j}
+		\end{equation}
+		\begin{equation}
+			J = \left(x_\xi y_\eta - y_\xi x_\eta \right)^{-1}
+		\end{equation}
+	\end{subequations}
+	After organization,
+	\begin{subequations}
+		\begin{equation}
+			x^{n+1}_{i,j}=\frac{CD_1\,(x^{n}_{i+1,j}+x^{n}_{i-1,j})+CD_2\,(x^{n}_{i,j+1}+x^{n}_{i,j-1})}{CD_3}
+		\end{equation}
+		\begin{equation}
+			y^{n+1}_{i,j}=\frac{CD_1\,(y^{n}_{i+1,j}+y^{n}_{i-1,j})+CD_2\,(y^{n}_{i,j+1}+y^{n}_{i,j-1})}{CD_3}
+		\end{equation}
+	\end{subequations}
+	\begin{subequations}
+		\begin{equation}
+			CD_1=\alpha+2\beta
+		\end{equation}\begin{equation}
+			CD_2=\gamma+2\beta
+		\end{equation}\begin{equation}
+			CD_3=2(\alpha+\gamma+4\beta)
+		\end{equation}
+	\end{subequations}
+	Because the domain is symmetric about the horizontal axis, we only generate the upper‐half grid to reduce computational cost. However, updating from the outlet boundary inward toward the $\xi$‑symmetry axis causes the mirrored data to contaminate the axis values. To prevent this, we reverse the update sweep—starting at the symmetry axis and marching outward toward the boundary.
+	Iterations continue until the maximum nodal shift falls below \(10^{-5}\).
+	
+	\subsection{Output (\texttt{output()})}
+	The final \((x,y)\) coordinates are written in Tecplot “zone” format to \texttt{mesh\_M\_N.dat}.
+	
+	\section{Results}
+	\begin{figure}[H]
+		\centerline{\includegraphics[width=\textwidth]{mesh.eps}}
+		\label{fig:mesh}
+	\end{figure}
+	This code implements a structured grid generator with:
+	\begin{itemize}
+		\item Exponential clustering near the leading edge and at the outlet.
+		\item Gauss–Seidel method to fit the computational domain.
+	\end{itemize}
+	However, this approach still has limitations: 
+	\begin{itemize}
+		\item The mesh near the wall is not sufficiently small.
+		\item Grid orthogonality cannot be guaranteed.
+	\end{itemize}
+	These issues can be improved by adding source terms and solving the Poisson equation.
+\end{document}

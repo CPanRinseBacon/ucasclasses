@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{newtxtext, newtxmath}
+\usepackage{listings}
+
+\title{Chapter 2 - Project 1}
+\author{Zhiyuan Chen - 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	\section{Question}
+	\textbf{SOD shock tube problem}: find the theoretical solution and plot the $u, \rho, p $ distribution curves at t = 0.14
+	\begin{figure}[h]
+		\centerline{\includegraphics[width=0.7\textwidth]{question.jpg}}
+		\label{fig:question}
+	\end{figure}
+
+	\section{Solution}
+	For the left wave:
+	\begin{equation}
+		u^* = u_1 - f(p^*,p_1,\rho_1)
+		\label{left}
+	\end{equation}
+	For the right wave:
+	\begin{equation}
+		u^* = u_2 + f(p^*,p_2,\rho_2)
+		\label{right}
+	\end{equation}
+	Here,
+	\begin{equation}
+		f(p^*, p_i, \rho_i) = \begin{cases}
+			\frac{p^* - p_i}{\rho_i c_i \left[ \frac{\gamma + 1}{2\gamma} \left( \frac{p^*}{p_i} \right) + \frac{\gamma - 1}{2\gamma} \right]^{1/2}}, & p^* > p_i \\
+			\frac{2 c_i}{\gamma - 1} \left[ \left( \frac{p^*}{p_i} \right)^{\frac{\gamma - 1}{2\gamma}} - 1 \right], & p^* < p_i
+		\end{cases}
+	\end{equation}
+	So, let (\ref{left}) - (\ref{right}):
+	\begin{equation}
+		u_1-u_2=f(p^*,p_1,\rho_1)+f(p^*,p_2,\rho_2)=F(p^*)
+	\end{equation}
+	\quad Therefore, based on the known conditions, employ the Newton-Raphson method to determine $p^*$.Then, we can determine all the 3 and 4 region conditions.Within the expansion region, the wave speeds and sound speeds are calculated using the characteristic compatibility relations and simple wave relations. Subsequently, the pressure and density are determined through the isentropic relations.The detailed formulas can be found in the code.
+	
+	\section{Results}
+	\quad In this case, the left wave is centered rarefaction waves, the right wave is shock wave.
+	\begin{figure}[h]
+		\centerline{\includegraphics[width=0.7\textwidth]{Results.eps}}
+		\label{fig:results}
+	\end{figure}
+	
+\end{document}

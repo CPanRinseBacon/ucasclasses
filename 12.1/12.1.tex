@@ -1,0 +1,228 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{newtxtext, newtxmath}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{graphicx}
+
+\title{Chapter 12 - Question 1}
+\author{Zhiyuan Chen – 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	\section{Question}
+	\begin{figure}[H]
+		\centerline{\includegraphics[width=\textwidth]{question.png}}
+		\label{fig:question}
+	\end{figure}
+	
+	\section{Solution}
+	Incompressible N-S equation:
+	\begin{equation}
+		\begin{aligned}
+			&\frac{\partial u_i}{\partial x_i} = 0 \\
+			&\frac{\partial u_i}{\partial t} 
+			+ u_j\frac{\partial u_i}{\partial x_j}
+			= - \frac{1}{\rho}\frac{\partial p}{\partial x_i}
+			+\nu\frac{\partial^2 u_i}{\partial x_j \partial x_j}
+		\end{aligned}
+		\label{ns}
+	\end{equation}
+	Average:
+	\begin{equation}
+		\begin{aligned}
+			&\overline{\frac{\partial u_i}{\partial x_i}} = 0 \\
+			&\overline{\frac{\partial u_i}{\partial t}} 
+			+ \overline{u_j\frac{\partial u_i}{\partial x_j}}
+			= - \overline{\frac{1}{\rho}\frac{\partial p}{\partial x_i}}
+			+\overline{\nu\frac{\partial^2 u_i}{\partial x_j \partial x_j}}
+		\end{aligned}
+	\end{equation}
+	To get detialed:
+	\begin{subequations}
+		\begin{equation}
+			\overline{\frac{\partial u_i}{\partial \overline{x_i}}} 
+			= \frac{\partial u_i}{\partial x_i} = 0
+		\end{equation}
+		\begin{equation}
+			\overline{\frac{\partial u_i}{\partial t}} 
+			= \frac{\partial \overline{u_i}}{\partial t} 
+		\end{equation}
+		\begin{equation}
+			\begin{aligned}
+				\overline{u_j\frac{\partial u_i}{\partial x_j}}
+				&= \overline{\frac{\partial u_i u_j}{\partial x_j} 
+					- u_i\frac{\partial u_j}{\partial x_j}}
+				=\overline{\frac{\partial u_i u_j}{\partial x_j}}
+				-\overline{u_i\frac{\partial u_j}{\partial x_j}}
+				=\overline{\frac{\partial u_i u_j}{\partial x_j}}
+				=\frac{\partial\overline{u_i u_j}}{\partial x_j}\\
+				&=\frac{\partial\overline{(\overline{u_i}+u_i')(\overline{u_j}+u_j')}}{\partial x_j}
+				=\frac{\partial\overline{(\overline{u_i}\overline{u_j}+u_i'u_j'
+						+\overline{u_i}u_j' + \overline{u_j}u_i')}}{\partial x_j}
+				=\frac{\partial\overline{(\overline{u_i}\overline{u_j}+u_i'u_j')}}{\partial x_j}\\
+				&=\frac{\partial \overline{u_i} \ \overline{u_j}}{\partial x_j}
+				+\frac{\partial \overline{u_i' u_j'}}{\partial  x_j}
+				=\overline{u_j}\frac{\partial \overline{u_i}}{\partial x_j}
+				+\frac{\partial \overline{u_i' u_j'}}{\partial  x_j}
+			\end{aligned}
+		\end{equation}
+	\end{subequations}
+	Reynolds-averaged Navier Stokes equations(RANS):
+	\begin{equation}
+		\begin{aligned}
+			&\frac{\partial \overline{u_i}}{\partial x_i} = 0 \\
+			&\frac{\partial \overline{u_i}}{\partial t} 
+			+ \overline{u_j}\frac{\partial \overline{u_i}}{\partial x_j}
+			+\frac{\partial \overline{u_i' u_j'}}{\partial  x_j}
+			= - \frac{1}{\rho}\frac{\partial \overline{p}}{\partial x_i}
+			+\nu\frac{\partial^2 \overline{u_i}}{\partial x_j \partial x_j}
+		\end{aligned}
+		\label{rans}
+	\end{equation}
+	For detailed information:
+	\begin{equation}
+		\begin{aligned}
+			u_j\frac{\partial u_i}{\partial x_j}
+			-\overline{u_j}\frac{\partial \overline{u_i}}{\partial x_j}
+			&=\left(\overline{u_j}+u_j'\right)
+			\frac{\partial \left( \overline{u_i}+u_i'\right)}
+			{\partial x_j}
+			-\overline{u_j}
+			\frac{\overline{u_i}}{\partial x_j}\\
+			&=\overline{u_j}\frac{\partial \overline{u_i}}
+			{\partial x_j}
+			+u_j'\frac{\partial \overline{u_i}}
+			{\partial x_j}
+			+\overline{u_j}\frac{\partial u_i'}
+			{\partial x_j}
+			+u_j'\frac{\partial u_i'}
+			{\partial x_j}
+			-\overline{u_j}\frac{\partial \overline{u_i}}{\partial x_j}\\
+			&=u_j'\frac{\partial \overline{u_i}}
+			{\partial x_j}
+			+\overline{u_j}\frac{\partial u_i'}
+			{\partial x_j}
+			+\frac{\partial u_i'u_j'}
+			{\partial x_j}
+			-u_i'\frac{\partial u_j'}{\partial x_j}\\
+			&=u_j'\frac{\partial \overline{u_i}}
+			{\partial x_j}
+			+\overline{u_j}\frac{\partial u_i'}
+			{\partial x_j}
+			+\frac{\partial u_i'u_j'}
+			{\partial x_j}
+		\end{aligned}
+	\end{equation}
+	Let Eq.(\ref{ns}) - Eq.(\ref{rans}):
+	\begin{equation}
+		\begin{aligned}
+			&\frac{\partial u_i'}{\partial x_i} = 0 \\
+			&\frac{\partial u_i'}{\partial t} 
+			+ u_j'\frac{\partial \overline{u_i}}
+			{\partial x_j}
+			+\overline{u_j}\frac{\partial u_i'}
+			{\partial x_j}
+			= - \frac{1}{\rho}\frac{\partial p'}{\partial x_i}
+			+\nu\frac{\partial^2 u_i'}{\partial x_j \partial x_j}
+			- \frac{\partial }{\partial  x_j}\left(
+			u_i'u_j' - \overline{u_i' u_j'}\right)
+		\end{aligned}
+	\end{equation}
+	Multiplying by $u_i$, where $k = \frac{1}{2}\overline{u_i'u_i'}$:
+	\begin{equation}
+		u_i'\frac{\partial u_i'}{\partial t} 
+		+ u_i'u_j'\frac{\partial \overline{u_i}}{\partial x_j}
+		+u_i'\overline{u_j}\frac{\partial u_i'}{\partial x_j}
+		= - u_i'\frac{1}{\rho}\frac{\partial p'}{\partial x_i}
+		+u_i'\nu\frac{\partial^2 u_i'}{\partial x_j \partial x_j}
+		- u_i'\frac{\partial }{\partial  x_j}\left(
+		u_i'u_j' - \overline{u_i' u_j'}\right)
+	\end{equation}
+	Get averaged:
+	\begin{subequations}
+		\begin{equation}
+			\overline{u_i'\frac{\partial u_i'}{\partial t}}  
+			= \frac{\partial}{\partial t}\left(
+			\frac{1}{2}\overline{u_i'u_i'}\right)
+			= \frac{\partial k}{\partial t} 
+		\end{equation}
+		\begin{equation}
+			\overline{u_i'u_j'\frac{\partial \overline{u_i}}{\partial x_j}}
+			=\overline{ u_i'u_j'}
+			\frac{\partial \overline{u_i}}{\partial x_j}
+		\end{equation}
+		\begin{equation}
+			\overline{u_i'\overline{u_j}\frac{\partial u_i'}{\partial x_j}}
+			= \overline{u_j}\overline{u_i'\frac{\partial u_i'}{\partial x_j}}
+			= \overline{u_j}\frac{\partial k}{\partial x_j}
+		\end{equation}
+		\begin{equation}
+			\overline{u_i'\frac{1}{\rho}\frac{\partial p'}{\partial x_i}}
+			=\frac{1}{\rho}
+			\overline{\frac{\partial u_i'p'}{\partial x_i} 
+			- p'\frac{\partial u_i'}{\partial x_i}}
+			=\frac{1}{\rho}
+			\frac{\partial \overline{u_i'p'}}{\partial x_i} 
+		\end{equation}
+		\begin{equation}
+			\begin{aligned}
+				\overline{u_i'\nu\frac{\partial^2 u_i'}{\partial x_j \partial x_j}}
+				&=\nu
+				\left(\overline{\frac{\partial\left(
+				u_i'\frac{\partial u_i'}{\partial 		x_j}\right)}{\partial x_j}
+				-\frac{\partial u_i'}{\partial x_j}
+				\frac{\partial u_i'}{\partial x_j}}\right)
+				=\nu
+				\left(\overline{\frac{\partial\left(
+				u_i'\frac{\partial u_i'}{\partial 	x_j}\right)}{\partial x_j}}
+				-\overline{\frac{\partial u_i'}{\partial x_j}
+				\frac{\partial u_i'}{\partial x_j}}\right)\\
+				&=\frac{\partial}{\partial x_j}\nu
+				\frac{\partial k}{\partial x_j}
+				-\nu\overline{\frac{\partial u_i'}{\partial x_j}
+				\frac{\partial u_i'}{\partial x_j}}
+				=\frac{\partial}{\partial x_j}\nu
+				\frac{\partial k}{\partial x_j}
+				-\varepsilon
+			\end{aligned}
+		\end{equation}
+		\begin{equation}
+			\overline{u_i'\frac{\partial u_i'u_j'}{\partial x_j}}
+			= \overline{u_i'
+			\left(u_i'\frac{\partial u_j'}{\partial x_j} 
+			+ u_j'\frac{\partial u_i'}{\partial x_j} \right)}
+			=\overline{u_j'\frac{\partial }{\partial x_j}
+			\left(\frac{1}{2}u_i'u_i'\right)}
+			=\frac{\partial}{\partial x_j}
+			\left(\overline{\frac{1}{2}u_i'u_i'u_j'}\right)
+		\end{equation}
+		\begin{equation}
+			\overline{u_i'
+			\frac{\partial \overline{u_i'u_j'}}{\partial x_j}}
+			= \overline{u_i'
+			\left(\overline{u_i'}
+			\frac{\partial \overline{u_j'}}{\partial x_j} 
+			+ \overline{u_j'}\frac{\partial \overline{u_i'}}{\partial x_j} \right)}
+			=\overline{u_j'\overline{u_j'}\frac{\partial \overline{u_i'} }{\partial x_j}}
+			=0
+		\end{equation}
+	\end{subequations}
+	Finally,
+	\begin{equation}
+		\frac{\partial k}{\partial t}
+		+ \overline{u_j} \frac{\partial k}{\partial x_j}
+		= - \overline{u_i'u_j'} \frac{\partial \overline{u_i}}{\partial x_j}
+		- \varepsilon
+		+ \frac{\partial}{\partial x_j}\nu\frac{\partial k}{\partial x_j}
+		+ \frac{\partial}{\partial x_j}
+		\left(
+		-\frac{1}{2}\overline{u_i'u_i'u_j'}
+		-\frac{1}{\rho}\overline{\rho' u_j'}
+		\right)
+	\end{equation}
+\end{document}

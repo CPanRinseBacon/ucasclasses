@@ -1,0 +1,324 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{newtxtext, newtxmath}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{graphicx}
+
+\title{Chapter 3 - Question 1}
+\author{Zhiyuan Chen - 2024E8000784006}
+\date{\today}
+
+\begin{document}
+	\maketitle
+   	\section{}
+   	The stencil is j+2 point,
+	\begin{equation}
+		\delta_x u_j = \left(\frac{\partial u}{\partial x}\right)_j
+		=a_1u_{j}+a_2u_{j-1}+a_3u_{j-2}+a_4u_{j-3}+a_5u_{j-4}+a_6u_{j-5}
+		+\mathcal{O}(\Delta x^6)
+		\label{stencil}
+	\end{equation}
+	For the remaining nodes, a Taylor expansion is performed as
+	\begin{equation}
+		\begin{gathered}
+			u_{j}=u_{j}+0*(\Delta x)*u_{j}'+\frac{(0*\Delta x)^{2}}{2}u_{j}''+\frac{(0*\Delta x)^{3}}{6}u_{j}'''+\frac{(0*\Delta x)^{4}}{24}u_{j}''''+\frac{(0*\Delta x)^5}{120}u_j'''''\\
+			u_{j-1}=u_{j}-1*(\Delta x)*u_{j}'+\frac{(1*\Delta x)^{2}}{2}u_{j}''-\frac{(1*\Delta x)^{3}}{6}u_{j}'''+\frac{(1*\Delta x)^{4}}{24}u_{j}''''-\frac{(1*\Delta x)^5}{120}u_j'''''\\
+			u_{j-2}=u_{j}-2*(\Delta x)*u_{j}'+\frac{(2*\Delta x)^{2}}{2}u_{j}''-\frac{(2*\Delta x)^{3}}{6}u_{j}'''+\frac{(2*\Delta x)^{4}}{24}u_{j}''''-\frac{(2*\Delta x)^5}{120}u_j'''''\\
+			u_{j-3}=u_{j}-3*(\Delta x)*u_{j}'+\frac{(3*\Delta x)^{2}}{2}u_{j}''-\frac{(3*\Delta x)^{3}}{6}u_{j}'''+\frac{(3*\Delta x)^{4}}{24}u_{j}''''-\frac{(3*\Delta x)^5}{120}u_j'''''\\
+			u_{j-4}=u_{j}-4*(\Delta x)*u_{j}'+\frac{(4*\Delta x)^{2}}{2}u_{j}''-\frac{(4*\Delta x)^{3}}{6}u_{j}'''+\frac{(4*\Delta x)^{4}}{24}u_{j}''''-\frac{(4*\Delta x)^5}{120}u_j'''''\\
+			u_{j-5}=u_{j}-5*(\Delta x)*u_{j}'+\frac{(5*\Delta x)^{2}}{2}u_{j}''-\frac{(5*\Delta x)^{3}}{6}u_{j}'''+\frac{(5*\Delta x)^{4}}{24}u_{j}''''-\frac{(5*\Delta x)^5}{120}u_j'''''\\
+		\end{gathered}
+	\end{equation}
+	By solving the above system of equations, the matrix form is obtained as shown below,
+	\begin{equation}
+		\begin{bmatrix}
+			1 & 1 & 1 & 1 & 1 & 1\\
+			0 & -1 & -2 & -3 & -4 & -5\\
+			0 & 1 & 4 & 9 & 16 & 25 \\
+			0 & -1 & -8 & -27 & -64 & -125\\
+			0 & 1 & 16 & 81 & 256 & 625\\
+			0 & -1 & -32 & -243 & -1024 & -3125\\
+		\end{bmatrix}*\begin{bmatrix}
+			a_1 \\
+			a_2 \\
+			a_3 \\
+			a_4 \\
+			a_5 \\
+			a_6 \\
+		\end{bmatrix}=\begin{bmatrix}
+			0\\
+			\frac{1}{\Delta x}\\
+			0\\
+			0\\
+			0\\
+			0\\
+		\end{bmatrix}
+	\end{equation}
+	Gaussian elimination was employed to reduce the matrix,
+	\begin{equation}
+		\begin{gathered}
+			\begin{bmatrix}
+				1 & 0 & -1 & -2 & -3 & -4\\
+				0 & 1 & 2 & 3 & 4 & 5\\
+				0 & 0 & 2 & 6 & 12 & 20 \\
+				0 & 0 & -6 & -24 & -60 & -120\\
+				0 & 0 & 14 & 78 & 252 & 620\\
+				0 & 0 & -30 & -240 & -1020 & -3120\\
+			\end{bmatrix}*\begin{bmatrix}
+				a_1 \\
+				a_2 \\
+				a_3 \\
+				a_4 \\
+				a_5 \\
+				a_6 \\
+			\end{bmatrix}=\begin{bmatrix}
+				\frac{1}{\Delta x}\\
+				-\frac{1}{\Delta x}\\
+				\frac{1}{\Delta x}\\
+				-\frac{1}{\Delta x}\\
+				\frac{1}{\Delta x}\\
+				-\frac{1}{\Delta x}\\
+			\end{bmatrix}\\
+			\begin{bmatrix}
+				1 & 0 & 0 & 1 & 3 & 6\\
+				0 & 1 & 0 & -3 & -8 & -15\\
+				0 & 0 & 1 & 3 & 6 & 10 \\
+				0 & 0 & 0 & -6 & -24 & -60\\
+				0 & 0 & 0 & 36 & 168 & 480\\
+				0 & 0 & 0 & -150 & -840 & -2820\\
+			\end{bmatrix}*\begin{bmatrix}
+				a_1 \\
+				a_2 \\
+				a_3 \\
+				a_4 \\
+				a_5 \\
+				a_6 \\
+			\end{bmatrix}=\begin{bmatrix}
+				\frac{3}{2\Delta x}\\
+				-\frac{2}{\Delta x}\\
+				\frac{1}{2\Delta x}\\
+				\frac{2}{\Delta x}\\
+				-\frac{6}{\Delta x}\\
+				\frac{14}{\Delta x}\\
+			\end{bmatrix}\\			
+			\begin{bmatrix}
+				1 & 0 & 0 & 0 & -1 & -4\\
+				0 & 1 & 0 & 0 & 4 & 15\\
+				0 & 0 & 1 & 0 & -6 & -20 \\
+				0 & 0 & 0 & 1 & 4 & 10\\
+				0 & 0 & 0 & 0 & 24 & 120\\
+				0 & 0 & 0 & 0 & -240 & -1320\\
+			\end{bmatrix}*\begin{bmatrix}
+				a_1 \\
+				a_2 \\
+				a_3 \\
+				a_4 \\
+				a_5 \\
+				a_6 \\
+			\end{bmatrix}=\begin{bmatrix}
+				\frac{11}{6\Delta x}\\
+				-\frac{3}{\Delta x}\\
+				\frac{3}{2\Delta x}\\
+				-\frac{1}{3\Delta x}\\
+				\frac{6}{\Delta x}\\
+				-\frac{36}{\Delta x}\\
+			\end{bmatrix}\\						
+			\begin{bmatrix}
+				1 & 0 & 0 & 0 & 0 & 1\\
+				0 & 1 & 0 & 0 & 0 & -5\\
+				0 & 0 & 1 & 0 & 0 & 10 \\
+				0 & 0 & 0 & 1 & 0 & -10\\
+				0 & 0 & 0 & 0 & 1 & 5\\
+				0 & 0 & 0 & 0 & 0 & -120\\
+			\end{bmatrix}*\begin{bmatrix}
+				a_1 \\
+				a_2 \\
+				a_3 \\
+				a_4 \\
+				a_5 \\
+				a_6 \\
+			\end{bmatrix}=\begin{bmatrix}
+				\frac{25}{12\Delta x}\\
+				-\frac{4}{\Delta x}\\
+				\frac{3}{\Delta x}\\
+				-\frac{4}{3\Delta x}\\
+				\frac{1}{4\Delta x}\\
+				\frac{24}{\Delta x}\\
+			\end{bmatrix}\\									
+			\begin{bmatrix}
+				1 & 0 & 0 & 0 & 0 & 0\\
+				0 & 1 & 0 & 0 & 0 & 0\\
+				0 & 0 & 1 & 0 & 0 & 0 \\
+				0 & 0 & 0 & 1 & 0 & 0\\
+				0 & 0 & 0 & 0 & 1 & 0\\
+				0 & 0 & 0 & 0 & 0 & 1\\
+			\end{bmatrix}*\begin{bmatrix}
+				a_1 \\
+				a_2 \\
+				a_3 \\
+				a_4 \\
+				a_5 \\
+				a_6 \\
+			\end{bmatrix}=\begin{bmatrix}
+				\frac{137}{60\Delta x}\\
+				-\frac{5}{\Delta x}\\
+				\frac{5}{\Delta x}\\
+				-\frac{10}{3\Delta x}\\
+				\frac{5}{4\Delta x}\\
+				-\frac{1}{5\Delta x}\\
+			\end{bmatrix}\\
+		\end{gathered}
+	\end{equation}
+	Therefore, the factor can be deduced as,
+ 	\begin{equation}
+		\begin{cases}
+			a_1 = \frac{137}{60\Delta x}\\
+			a_2 = -\frac{5}{\Delta x}\\
+			a_3 = \frac{5}{\Delta x}\\
+			a_4 = -\frac{10}{3\Delta x}\\
+			a_5 = \frac{5}{4\Delta x}\\
+			a_6 = -\frac{1}{5\Delta x}\\
+		\end{cases}
+	\end{equation}
+	Subsituting these into (\ref{stencil}), we can get a sixth-order precision formation,
+	\begin{equation}
+		\delta_x u_j
+		=\frac{137}{60\Delta x}u_{j}
+		-\frac{5}{\Delta x}u_{j-1}
+		+\frac{5}{\Delta x}u_{j-2}
+		-\frac{10}{3\Delta x}u_{j-3}
+		+\frac{5}{4\Delta x}u_{j-4}
+		-\frac{1}{5\Delta x}u_{j-5}
+		+\mathcal{O}(\Delta x^6)
+	\end{equation}
+	To perform the stability analysis, we assume a single-wave perturbation
+	\begin{equation}
+		\varepsilon_j^n=G^ne^{ikx_j}
+	\end{equation}
+	and substitute it into the difference equation. 
+	\begin{equation}
+		\frac{G^{n+1} - G^n}{\Delta t} e^{i k x_j} =  
+		\frac{-G^n e^{i k x_j}}{\Delta x} 
+		\left(\frac{137}{60}
+		-5e^{i(-\Delta x)}
+		+5e^{i(-2\Delta x)}
+		-\frac{10}{3}e^{i(-3\Delta x)}
+		+\frac{5}{4}e^{i(-4\Delta x)}
+		-\frac{1}{5}e^{i(-5\Delta x)}
+		\right)
+	\end{equation}
+	Simplifying this expression yields:
+	\begin{equation}
+		G^{n+1} - G^n= -G^n \sigma 
+		\left(\frac{137}{60}
+		-5e^{i(-\Delta \alpha)}
+		+5e^{i(-2\Delta \alpha)}
+		-\frac{10}{3}e^{i(-3\Delta \alpha)}
+		+\frac{5}{4}e^{i(-4\Delta \alpha)}
+		-\frac{1}{5}e^{i(-5\Delta \alpha)}
+		\right)
+	\end{equation}
+	Using Euler's formula \(e^{i\alpha} = \cos \alpha + i \sin \alpha\), we find the amplification factor:
+	\begin{equation}
+		\begin{gathered}
+			G^{n+1} = G^n \left\{ 1 - \sigma \left[ \left( 
+			\frac{137}{60}
+			-5\cos\alpha
+			+5\cos2\alpha
+			-\frac{10}{3}\cos3\alpha
+			+\frac{5}{4}\cos4\alpha
+			-\frac{1}{5}\cos5\alpha
+			\right)\right.\right.\\
+			\left.\left.-i\left(
+			-5\sin\alpha
+			+5\sin2\alpha
+			-\frac{10}{3}\sin3\alpha
+			+\frac{5}{4}\sin4\alpha
+			-\frac{1}{5}\sin5\alpha
+			 \right)\right]\right\}\\
+			|G|^2=\left(\frac{G^{n+1}}{G^n}\right)^2=
+			\left(1-\sigma A\right)^2+\left(\sigma B\right)^2
+			=1 - 2\sigma A + \sigma^2A^2 + \sigma^2 B^2
+		\end{gathered}
+	\end{equation}
+	The stability condition requires \(|G| \leq 1\) for all \(\alpha\).
+	\begin{equation}
+		\begin{gathered}
+			1 - 2\sigma A + \sigma^2A^2 + \sigma^2 B^2 \leq 1\\
+			- 2\sigma A + \sigma^2A^2 + B^2 \leq 0\\
+			\sigma\left[-2A + \sigma\left(A^2+B^2\right)\right] \leq 0 \\
+		\end{gathered}
+	\end{equation}
+	Because $\sigma > 0$, so
+	\begin{equation}
+		\sigma \leq \frac{2A}{A^2+B^2}
+	\end{equation}
+	By performing a comprehensive computational search, we determined that $\sigma < 0.000338578 $.
+	\newline
+	For Fourier analysis, $u(x_j)$ can be written as $e^{ikx_j}$,
+	and $\delta_xu_j = \frac{\widetilde{k}}{\Delta x}e^{ikx_j}$,\newline within $\widetilde{k} = ik\Delta x \equiv i\alpha $.Further simplify (\ref{stencil}):
+	\begin{equation}
+		\begin{gathered}
+			\delta_xu_j
+			=e^{ikx_j}\left[-\frac{1}{30\Delta x}e^{i(-3\alpha)}
+			+\frac{1}{4\Delta x}e^{i(-2\alpha)}
+			-\frac{1}{\Delta x}e^{i(-1\alpha)}
+			+\frac{1}{3\Delta x}
+			+\frac{1}{2\Delta x}e^{i\alpha}
+			-\frac{1}{20\Delta x}e^{i2\alpha}\right]
+			= \frac{\widetilde{k}}{\Delta x}e^{ikx_j}\\
+			\widetilde{k}
+			=\left[
+			-\frac{\cos{(-3\alpha)}+i\sin{(-3\alpha)}}{30}
+			+\frac{\cos{(-2\alpha)}+i\sin{(-2\alpha)}}{4}
+			-\cos{(-\alpha)}+i\sin{(-\alpha)}\right.
+			\\\left.+\frac{1}{3}
+			+\frac{\cos{\alpha}+i\sin{\alpha}}{2}
+			-\frac{\cos{2\alpha}+i\sin{2\alpha}}{20}\right]
+		\end{gathered}
+	\end{equation}
+	Finally,
+	\begin{equation}
+		\begin{cases}
+			k_r =
+			-\frac{\cos 3\alpha}{30} + \frac{\cos 2\alpha}{5} 
+			- \frac{\cos \alpha}{2} + \frac{1}{3}\\
+			k_i = i \left( \frac{\sin 3\alpha}{30} - \frac{3\sin 2\alpha}{10}  - \frac{\sin \alpha}{2} \right)\\
+		\end{cases}
+	\end{equation}
+	\begin{figure}[H]
+		\centerline{\includegraphics[width=0.7\textwidth]{krki.eps}}
+		\label{fig:kr_ki}
+	\end{figure}
+	According to  $k_r < 2\%$  and $ |1-\frac{k_i}{\alpha}|<2\% $,the best $\alpha$ is 1.08296.
+	\section{}
+	\textbf{Runge-Kutta method:}
+	\begin{equation}
+		\begin{aligned}
+			&U^{(1)}=U^n+\Delta tL\left(U^n\right)\\
+			&U^{(2)}=3/4U^n+1/4\left[U^{(1)}+\Delta tL(U^{(1)})\right]\\
+			&U^{n+1}=1/3U^n+2/3\left[U^{(2)}+\Delta tL(U^{(2)})\right]
+		\end{aligned}
+	\end{equation}
+	For $\Delta x = 2\pi /20$ and $\Delta t = 0.01$, which satisfy the 
+	\begin{equation}
+		L(u) = \frac{\partial u}{\partial t} 
+		=-\frac{\partial u}{\partial x}
+		=-\left(-\frac{1}{30\Delta x}u_{j-3}
+		+\frac{1}{4\Delta x}u_{j-2}
+		-\frac{1}{\Delta x}u_{j-1}
+		+\frac{1}{3\Delta x}u_{j}
+		+\frac{1}{2\Delta x}u_{j+1}
+		-\frac{1}{20\Delta x}u_{j+2}\right)
+	\end{equation}
+	\textbf{Results:}
+	\begin{figure}[H]
+		\centerline{\includegraphics[width=\textwidth]{results.eps}}
+		\label{fig:results}
+	\end{figure}
+	The L2 norm error at time t=20 is 1.65066, and it increases to 3.37902 at time t=50.
+	It is evident that a significant dispersion error exists between the numerical and exact solutions, and this error increases with the time step size. This phenomenon can be attributed to three main factors. First, because the problem involves downstream propagation, the difference scheme should employ an upwind-biased scheme that incorporates more upstream stencils. Second, the grid is relatively sparse, resulting in a relatively large $k_i$, which diminishes the solution's accuracy. Third, the Courant–Friedrichs–Lewy (CFL) stability condition is not satisfied, further compromising the stability and accuracy of the numerical solution.
+\end{document}
